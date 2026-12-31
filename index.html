@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>A Little Journey Together... (2026 → 2027)</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -105,14 +105,10 @@
         </g>
 
         <g id="s1-portal-2027">
-          <!-- Threshold / steps -->
           <polygon points="124,248 276,248 286,258 114,258" fill="#23143d" stroke="#c89b52" stroke-width="1" />
           <rect x="130" y="236" width="140" height="12" rx="3" fill="#1d1236" stroke="url(#s1-archGold)" stroke-width="1.5" />
-
-          <!-- Outer arch frame -->
           <path d="M 136 238 L 136 189 A 64 64 0 0 1 264 189 L 264 238 Z" fill="#160d29" stroke="url(#s1-archGold)" stroke-width="4" />
 
-          <!-- Recessed interior room + warm rays -->
           <g clip-path="url(#s1-archClip)">
             <rect x="148" y="138" width="104" height="102" fill="url(#s1-roomDepth)" />
             <line x1="200" y1="139" x2="200" y2="238" stroke="#fff7dc" stroke-opacity="0.4" stroke-width="1.2" />
@@ -120,13 +116,11 @@
             <polygon points="184,142 216,142 232,238 168,238" fill="#fff9e3" opacity="0.28" />
           </g>
 
-          <!-- Volumetric light spill onto the road -->
           <g id="s1-door-light-spill" opacity="0">
             <polygon points="150,238 250,238 320,318 80,318" fill="url(#s1-rayGrad)" />
             <polygon points="172,238 228,238 265,305 135,305" fill="#fff6d4" opacity="0.26" />
           </g>
 
-          <!-- Left hinged door panel (perspective jamb + recessed moldings) -->
           <g id="s1-door-left">
             <polygon points="148,191 199,141 199,238 148,238" fill="url(#s1-doorWoodLeft)" stroke="#e5b869" stroke-width="1.5" />
             <polygon points="156,193 191,158 191,231 156,231" fill="none" stroke="#ffeaad" stroke-opacity="0.45" stroke-width="1" />
@@ -135,7 +129,6 @@
             <circle cx="192" cy="204" r="3.2" fill="#fff3cc" stroke="#9e712a" stroke-width="0.9" />
           </g>
 
-          <!-- Right hinged door panel -->
           <g id="s1-door-right">
             <polygon points="252,191 201,141 201,238 252,238" fill="url(#s1-doorWoodRight)" stroke="#e5b869" stroke-width="1.5" />
             <polygon points="244,193 209,158 209,231 244,231" fill="none" stroke="#ffeaad" stroke-opacity="0.45" stroke-width="1" />
