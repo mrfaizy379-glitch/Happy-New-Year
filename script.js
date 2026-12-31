@@ -434,6 +434,25 @@
 
   // ==================== [SCENE 4] CRISP 3D PARTICLE HEART ====================
   sceneModules[4] = (function () {
+  // Inside sceneModules[4]
+let revealTimers = [];
+
+function scheduleReveal() {
+  revealTimers.forEach(clearTimeout);
+  revealTimers = [];
+  msg1.classList.remove('visible');
+  msg2.classList.remove('visible');
+  nextBtn.classList.remove('visible');
+  hintEl.classList.remove('visible', 'hidden');
+
+  revealTimers.push(
+    setTimeout(() => msg1.classList.add('visible'), 600),
+    setTimeout(() => msg2.classList.add('visible'), 1200),
+    setTimeout(() => nextBtn.classList.add('visible'), 1800),
+    setTimeout(() => { if (!hasInteracted) hintEl.classList.add('visible'); }, 2200)
+  );
+}
+
     const canvas = document.getElementById('s4-heart-canvas');
     const ctx = canvas.getContext('2d');
     const msg1 = document.getElementById('s4-msg-line-1');
@@ -442,7 +461,7 @@
     const hintEl = document.getElementById('s4-interaction-hint');
 
     let width = 0, height = 0, ambientDust = [], particles = [];
-    let startTime = 0, hasInteracted = false, initialized = false, running = false, rafId = null;
+    let startTime = 0, hasInteracted = false,
     let heartCenter = { x: 0, y: 0 }, heartScale = 14;
     const pointer = { x: -9999, y: -9999, active: false, radius: 74 };
 
@@ -460,7 +479,7 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
       pointer.radius = Math.max(58, Math.min(92, Math.min(width, height) * 0.12));
-      heartCenter = { x: width * 0.5, y: height * 0.42 };
+      heartCenter = { x: width * 0.5, y: height * 0.25};
       heartScale = Math.max(9.5, Math.min(20.5, Math.min(width, height) * 0.0275));
 
       ambientDust = Array.from({ length: 85 }, () => ({
@@ -900,7 +919,7 @@
       ctx.globalAlpha = 1;
 
       if ((fireworkTimer += dt) > 1250 + Math.random() * 950) { fireworkTimer = 0; spawnFirework(); }
-      for (let i = rockets.length - 1; i >= 0; i--) {
+       for (let i = rockets.length - 1; i >= 0; i--) {
         const r = rockets[i]; r.trail.push({ x: r.x, y: r.y });
         if (r.trail.length > 14) r.trail.shift();
         r.x += (r.targetX - r.x) * 0.08; r.y -= (r.y - r.targetY) * 0.11 + 2.6;
