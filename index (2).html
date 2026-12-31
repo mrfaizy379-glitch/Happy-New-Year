@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>A Little Journey Together... (2026 → 2027)</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav class="global-nav" aria-label="Scene navigation">
+    <button type="button" class="nav-dot active" data-target="1">1</button>
+    <button type="button" class="nav-dot" data-target="2">2</button>
+    <button type="button" class="nav-dot" data-target="3">3</button>
+    <button type="button" class="nav-dot" data-target="4">4</button>
+    <button type="button" class="nav-dot" data-target="5">5</button>
+  </nav>
+
+  <!-- ==================== [SCENE 1] THE JOURNEY ==================== -->
+  <section id="scene-1" class="scene active" aria-label="Scene 1: A little journey together">
+    <canvas id="s1-stars-canvas" class="full-canvas"></canvas>
+
+    <div class="s1-container">
+      <h1 class="s1-header-title">A little journey together...</h1>
+
+      <svg id="s1-journey-svg" viewBox="0 0 400 760" preserveAspectRatio="xMidYMid meet">
+        <defs>
+          <linearGradient id="s1-roadGradient" x1="0%" y1="100%" x2="0%" y2="0%">
+            <stop offset="0%" stop-color="#4c3575" />
+            <stop offset="50%" stop-color="#5e458c" />
+            <stop offset="100%" stop-color="#694e9e" />
+          </linearGradient>
+          <linearGradient id="s1-archGold" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fff4d1" />
+            <stop offset="50%" stop-color="#e5b869" />
+            <stop offset="100%" stop-color="#9e712a" />
+          </linearGradient>
+          <linearGradient id="s1-doorWoodLeft" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#3b225c" />
+            <stop offset="65%" stop-color="#281642" />
+            <stop offset="100%" stop-color="#190d2c" />
+          </linearGradient>
+          <linearGradient id="s1-doorWoodRight" x1="100%" y1="0%" x2="0%" y2="0%">
+            <stop offset="0%" stop-color="#3b225c" />
+            <stop offset="65%" stop-color="#281642" />
+            <stop offset="100%" stop-color="#190d2c" />
+          </linearGradient>
+          <linearGradient id="s1-roomDepth" x1="50%" y1="0%" x2="50%" y2="100%">
+            <stop offset="0%" stop-color="#fff7dc" />
+            <stop offset="42%" stop-color="#ffd585" />
+            <stop offset="85%" stop-color="#c47c48" />
+            <stop offset="100%" stop-color="#3b1d36" />
+          </linearGradient>
+          <linearGradient id="s1-rayGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+            <stop offset="0%" stop-color="#fff7d6" stop-opacity="0.58" />
+            <stop offset="100%" stop-color="#ffd37a" stop-opacity="0" />
+          </linearGradient>
+          <filter id="s1-roadGlow" x="-30%" y="-10%" width="160%" height="120%">
+            <feGaussianBlur stdDeviation="8" result="blur" />
+            <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+          </filter>
+          <filter id="s1-goldGlow" x="-40%" y="-40%" width="180%" height="180%">
+            <feGaussianBlur stdDeviation="3.5" result="blur1" />
+            <feGaussianBlur stdDeviation="8" result="blur2" />
+            <feMerge><feMergeNode in="blur2" /><feMergeNode in="blur1" /><feMergeNode in="SourceGraphic" /></feMerge>
+          </filter>
+          <filter id="s1-badgeGlow" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="3" result="blur" />
+            <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+          </filter>
+          <filter id="s1-heartGlow" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="2.5" result="blur" />
+            <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+          </filter>
+          <clipPath id="s1-archClip">
+            <path d="M 148 238 L 148 191 A 52 52 0 0 1 252 191 L 252 238 Z" />
+          </clipPath>
+          <path id="s1-road-path" d="M 95 768 C 120 695, 305 645, 295 548 C 285 452, 132 438, 134 352 C 136 286, 200 268, 200 222" />
+        </defs>
+
+        <g id="s1-portal-aura">
+          <ellipse cx="200" cy="212" rx="115" ry="96" fill="#ffdfa0" opacity="0.11" />
+        </g>
+
+        <g id="s1-road-group">
+          <use href="#s1-road-path" fill="none" stroke="#9a75e6" stroke-opacity="0.34" stroke-width="84" stroke-linecap="round" filter="url(#s1-roadGlow)" />
+          <use href="#s1-road-path" fill="none" stroke="#d8c7ff" stroke-width="76" stroke-linecap="round" />
+          <use href="#s1-road-path" fill="none" stroke="url(#s1-roadGradient)" stroke-width="70" stroke-linecap="round" />
+          <use href="#s1-road-path" fill="none" stroke="#3a265c" stroke-opacity="0.28" stroke-width="58" stroke-linecap="round" />
+          <use href="#s1-road-path" fill="none" stroke="#efe8ff" stroke-opacity="0.88" stroke-width="2.4" stroke-dasharray="9 11" stroke-linecap="round" />
+        </g>
+
+        <g id="s1-sign-2026" transform="translate(88, 565)">
+          <rect x="-3.5" y="0" width="7" height="46" rx="3.5" fill="#6c52a3" stroke="#cbb6ff" stroke-width="0.9" stroke-opacity="0.55" />
+          <g filter="url(#s1-badgeGlow)">
+            <rect x="-44" y="-34" width="88" height="36" rx="18" fill="#22163d" stroke="#e9d8ff" stroke-width="2" />
+          </g>
+          <text x="0" y="-10" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="700" letter-spacing="0.06em" font-family="'Quicksand', sans-serif">2026</text>
+        </g>
+
+        <g id="s1-portal-2027">
+          <polygon points="124,248 276,248 286,258 114,258" fill="#23143d" stroke="#c89b52" stroke-width="1" />
+          <rect x="130" y="236" width="140" height="12" rx="3" fill="#1d1236" stroke="url(#s1-archGold)" stroke-width="1.5" />
+
+          <path d="M 136 238 L 136 189 A 64 64 0 0 1 264 189 L 264 238 Z" fill="#160d29" stroke="url(#s1-archGold)" stroke-width="4" />
+
+          <g clip-path="url(#s1-archClip)">
+            <rect x="148" y="138" width="104" height="102" fill="url(#s1-roomDepth)" />
+            <line x1="200" y1="139" x2="200" y2="238" stroke="#fff7dc" stroke-opacity="0.4" stroke-width="1.2" />
+            <line x1="148" y1="192" x2="252" y2="192" stroke="#ffe5a8" stroke-opacity="0.28" stroke-width="1" />
+            <polygon points="184,142 216,142 232,238 168,238" fill="#fff9e3" opacity="0.28" />
+          </g>
+
+          <g id="s1-door-light-spill" opacity="0">
+            <polygon points="150,238 250,238 320,318 80,318" fill="url(#s1-rayGrad)" />
+            <polygon points="172,238 228,238 265,305 135,305" fill="#fff6d4" opacity="0.26" />
+          </g>
+
+          <g id="s1-door-left">
+            <polygon points="148,191 199,141 199,238 148,238" fill="url(#s1-doorWoodLeft)" stroke="#e5b869" stroke-width="1.5" />
+            <polygon points="156,193 191,158 191,231 156,231" fill="none" stroke="#ffeaad" stroke-opacity="0.45" stroke-width="1" />
+            <rect x="145" y="168" width="6" height="10" rx="1.5" fill="#e5b869" />
+            <rect x="145" y="216" width="6" height="10" rx="1.5" fill="#e5b869" />
+            <circle cx="192" cy="204" r="3.2" fill="#fff3cc" stroke="#9e712a" stroke-width="0.9" />
+          </g>
+
+          <g id="s1-door-right">
+            <polygon points="252,191 201,141 201,238 252,238" fill="url(#s1-doorWoodRight)" stroke="#e5b869" stroke-width="1.5" />
+            <polygon points="244,193 209,158 209,231 244,231" fill="none" stroke="#ffeaad" stroke-opacity="0.45" stroke-width="1" />
+            <rect x="249" y="168" width="6" height="10" rx="1.5" fill="#e5b869" />
+            <rect x="249" y="216" width="6" height="10" rx="1.5" fill="#e5b869" />
+            <circle cx="208" cy="204" r="3.2" fill="#fff3cc" stroke="#9e712a" stroke-width="0.9" />
+          </g>
+
+          <g transform="translate(200, 114)" filter="url(#s1-goldGlow)">
+            <rect x="-56" y="-19" width="112" height="38" rx="10" fill="#180f2e" stroke="url(#s1-archGold)" stroke-width="1.8" />
+            <text x="0" y="6.5" text-anchor="middle" fill="#fff7df" font-size="18" font-weight="700" letter-spacing="0.14em" font-family="'Quicksand', sans-serif">2027</text>
+          </g>
+        </g>
+
+        <g id="s1-couple-group" class="walking" transform="translate(150, 680)">
+          <ellipse cx="0" cy="3" rx="21" ry="5.2" fill="#140928" fill-opacity="0.52" />
+          <g id="s1-holding-hands">
+            <path d="M -6 -25 L -1 -18.5" fill="none" stroke="#485d96" stroke-width="3.6" stroke-linecap="round" />
+            <path d="M 6 -24.5 L 1 -18.5" fill="none" stroke="#f2c9bc" stroke-width="2.9" stroke-linecap="round" />
+            <circle cx="0" cy="-18.3" r="2.1" fill="#f5d5c8" />
+          </g>
+
+          <g id="s1-boy-character" transform="translate(-13, 0)">
+            <g id="s1-boy-body">
+              <rect class="leg-a" x="-5.8" y="-12.5" width="4.8" height="12.5" rx="2.4" fill="#23284f" />
+              <rect class="leg-b" x="1.0" y="-12.5" width="4.8" height="12.5" rx="2.4" fill="#1d2144" />
+              <ellipse class="leg-a" cx="-3.4" cy="0.6" rx="2.8" ry="1.4" fill="#171936" />
+              <ellipse class="leg-b" cx="3.4" cy="0.6" rx="2.8" ry="1.4" fill="#171936" />
+              <path d="M -7.6 -27.5 C -10 -24, -10.8 -19.5, -10.2 -16.5" fill="none" stroke="#43578c" stroke-width="3.6" stroke-linecap="round" />
+              <path d="M -7.5 -30.5 C -7.5 -32.2, 7.5 -32.2, 7.5 -30.5 L 8.8 -13.5 C 8.8 -11.5, -8.8 -11.5, -8.8 -13.5 Z" fill="#485d96" />
+              <path d="M -8.6 -13.8 L 8.6 -13.8" stroke="#374878" stroke-width="1.2" stroke-linecap="round" />
+              <path d="M -4.2 -30.6 Q 0 -27.6 4.2 -30.6" fill="none" stroke="#38497a" stroke-width="1.2" stroke-linecap="round" />
+              <circle cx="0" cy="-39.2" r="8.1" fill="#1e1533" />
+              <path d="M -5.4 -43.6 A 6.8 6.8 0 0 1 5.4 -43.6" fill="none" stroke="#352657" stroke-width="1.3" stroke-linecap="round" />
+            </g>
+            <g class="s1-bubble-float" transform="translate(-1.5, -58.5)">
+              <rect x="-12.5" y="-8.5" width="25" height="15" rx="7.5" fill="#140e26" fill-opacity="0.92" stroke="#e2d8ff" stroke-opacity="0.82" stroke-width="0.95" />
+              <polygon points="-2.4,6.4 2.4,6.4 0,9.5" fill="#140e26" />
+              <path d="M -2.3,6.4 L 0,9.4 L 2.3,6.4" fill="none" stroke="#e2d8ff" stroke-opacity="0.82" stroke-width="0.85" stroke-linejoin="round" />
+              <text x="0" y="1.8" text-anchor="middle" fill="#ffffff" font-size="7.6" font-weight="600" font-family="'Quicksand', sans-serif">Me</text>
+            </g>
+          </g>
+
+          <g id="s1-girl-character" transform="translate(13, 0)">
+            <g id="s1-girl-body">
+              <rect class="leg-b" x="-4.8" y="-10.5" width="3.8" height="10.5" rx="1.9" fill="#f2c9bc" />
+              <rect class="leg-a" x="1.0" y="-10.5" width="3.8" height="10.5" rx="1.9" fill="#eabfae" />
+              <ellipse class="leg-b" cx="-2.9" cy="0.6" rx="2.6" ry="1.4" fill="#3a2a5c" />
+              <ellipse class="leg-a" cx="2.9" cy="0.6" rx="2.6" ry="1.4" fill="#3a2a5c" />
+              <path d="M 7.2 -26.5 C 9.4 -23, 10.2 -18.8, 9.6 -16" fill="none" stroke="#f2c9bc" stroke-width="2.9" stroke-linecap="round" />
+              <path d="M -6.2 -28.5 L 6.2 -28.5 C 8.5 -20.5, 11.4 -13.5, 11.8 -10 C 11.8 -8.8, -11.8 -8.8, -11.8 -10 C -11.4 -13.5, -8.5 -20.5, -6.2 -28.5 Z" fill="#f5b9cd" />
+              <path d="M -2.5 -26 L -4.8 -10.5 M 2.5 -26 L 4.8 -10.5" stroke="#ffd9e6" stroke-opacity="0.5" stroke-width="0.95" stroke-linecap="round" />
+              <path d="M -8.4 -38.8 C -8.4 -46.8, 8.4 -46.8, 8.4 -38.8 L 9.6 -27.2 C 9.6 -25.4, 5.2 -24.6, 0 -24.6 C -5.2 -24.6, -9.6 -25.4, -9.6 -27.2 Z" fill="#1e1533" />
+              <path d="M -5.4 -42.5 A 6.6 6.6 0 0 1 5.4 -42.5" fill="none" stroke="#352657" stroke-width="1.2" stroke-linecap="round" />
+              <g transform="translate(0, -35.2)">
+                <path d="M -0.8 1.2 L -3.2 5.4 M 0.8 1.2 L 3.2 5.4" stroke="#f7c1d4" stroke-width="1.35" stroke-linecap="round" />
+                <path d="M 0 0 C -3.6 -3.1, -6.4 -1.4, -5.6 1.3 C -4.9 3.0, -1.8 1.9, 0 0 Z" fill="#ffc9dc" />
+                <path d="M 0 0 C 3.6 -3.1, 6.4 -1.4, 5.6 1.3 C 4.9 3.0, 1.8 1.9, 0 0 Z" fill="#ffc9dc" />
+                <circle cx="0" cy="0.1" r="1.5" fill="#ffe6ef" />
+              </g>
+            </g>
+            <g class="s1-bubble-float" style="animation-delay: 0.45s;" transform="translate(1.5, -58.5)">
+              <rect x="-14" y="-8.5" width="28" height="15" rx="7.5" fill="#140e26" fill-opacity="0.92" stroke="#e2d8ff" stroke-opacity="0.82" stroke-width="0.95" />
+              <polygon points="-2.4,6.4 2.4,6.4 0,9.5" fill="#140e26" />
+              <path d="M -2.3,6.4 L 0,9.4 L 2.3,6.4" fill="none" stroke="#e2d8ff" stroke-opacity="0.82" stroke-width="0.85" stroke-linejoin="round" />
+              <text x="0" y="1.8" text-anchor="middle" fill="#ffffff" font-size="7.6" font-weight="600" font-family="'Quicksand', sans-serif">You</text>
+            </g>
+          </g>
+        </g>
+
+        <g id="s1-hearts-layer" filter="url(#s1-heartGlow)"></g>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ==================== [SCENE 2] WELCOME 2027 ==================== -->
+  <section id="scene-2" class="scene" aria-label="Scene 2: Welcome 2027">
+    <canvas id="s2-sky-canvas" class="full-canvas"></canvas>
+
+    <main class="s2-content-frame" id="s2-content-frame">
+      <div class="s2-welcome-pill s2-reveal-item s2-delay-badge">WELCOME 2027</div>
+      <h1 class="s2-happy-text s2-reveal-item s2-delay-happy">Happy New Year</h1>
+      <div class="s2-year-text s2-reveal-item s2-delay-year">2027</div>
+      <div class="s2-cutie-text s2-reveal-item s2-delay-cutie">My Cutie</div>
+      <div class="s2-heart-divider s2-reveal-item s2-delay-heart" aria-hidden="true">
+        <span class="s2-heart-line"></span>
+        <span class="s2-glow-heart">♡</span>
+        <span class="s2-heart-line"></span>
+      </div>
+      <p class="s2-subtitle-text s2-reveal-item s2-delay-sub">
+        Thank you for making 2026 so soft, bright, and unforgettable. Here's to every laugh waiting for us in 2027.
+      </p>
+      <button type="button" id="s2-continue-btn" class="s2-continue-btn s2-reveal-item s2-delay-btn">Continue →</button>
+    </main>
+  </section>
+
+  <!-- ==================== [SCENE 3] A LETTER FOR YOU ==================== -->
+  <section id="scene-3" class="scene" aria-label="Scene 3: A Letter for You">
+    <canvas id="s3-sky-canvas" class="full-canvas"></canvas>
+    <canvas id="s3-fx-canvas" class="full-canvas"></canvas>
+    <div class="s3-bokeh-orb s3-bokeh-1" aria-hidden="true"></div>
+    <div class="s3-bokeh-orb s3-bokeh-2" aria-hidden="true"></div>
+
+    <main class="s3-content">
+      <h1 class="s3-title">A Letter for You</h1>
+      <p id="s3-subtitle" class="s3-subtitle">Tied in gold, sealed just for our 2027</p>
+
+      <section id="s3-unwrap-stage" class="s3-unwrap-stage">
+        <div id="s3-shockwave-ring" class="s3-shockwave-ring" aria-hidden="true"></div>
+        <div id="s3-keepsake-packet" class="s3-keepsake-packet" role="button" tabindex="0" aria-label="Tap the seal to unwrap the letter">
+          <div class="s3-glitter-layer" aria-hidden="true"></div>
+          <div class="s3-front-reflection" aria-hidden="true"></div>
+          <div class="s3-ribbon-h-left"></div>
+          <div class="s3-ribbon-h-right"></div>
+          <div class="s3-ribbon-v-top"></div>
+          <div class="s3-ribbon-v-bottom"></div>
+          <div id="s3-wax-seal" class="s3-wax-seal" aria-hidden="true">♡</div>
+        </div>
+        <span class="s3-tap-hint">Tap the seal to unwrap</span>
+
+        <article id="s3-letter-card" class="s3-letter-card" aria-hidden="true">
+          <div class="s3-card-reflection s3-stagger s3-stagger-1" aria-hidden="true"></div>
+          <h2 class="s3-letter-salutation s3-stagger s3-stagger-1">My Dearest,</h2>
+          <div class="s3-letter-body">
+            <p class="s3-stagger s3-stagger-2">Every quiet laugh, every late-night talk, and every soft memory we made in 2026 still makes my heart smile.</p>
+            <p class="s3-stagger s3-stagger-3">Stepping into 2027 beside you feels like home. Thank you for being my calm, my joy, and my favorite part of every day.</p>
+          </div>
+          <p class="s3-letter-signature s3-stagger s3-stagger-4">Always yours ♡</p>
+        </article>
+      </section>
+
+      <button type="button" id="s3-surprise-btn" class="s3-surprise-btn" aria-hidden="true">One Last Surprise ✦</button>
+    </main>
+  </section>
+
+  <!-- ==================== [SCENE 4] PARTICLE HEART ==================== -->
+  <section id="scene-4" class="scene" aria-label="Scene 4: Particle Heart">
+    <canvas id="s4-heart-canvas" class="full-canvas"></canvas>
+    <div class="s4-message-overlay">
+      <h1 id="s4-msg-line-1" class="s4-msg-line-1">You're my favourite part of every year</h1>
+      <p id="s4-msg-line-2" class="s4-msg-line-2">HAPPY NEW YEAR, MY CUTIE ❤️</p>
+      <button type="button" id="s4-next-btn" class="s4-next-btn">Under the Same Moon →</button>
+    </div>
+    <div id="s4-interaction-hint" class="s4-interaction-hint">Move cursor or touch the heart</div>
+  </section>
+
+  <!-- ==================== [SCENE 5] MOONLIT MIRROR LAKE ==================== -->
+  <section id="scene-5" class="scene" aria-label="Scene 5: Moonlit Mirror Lake">
+    <canvas id="s5-lake-canvas" class="full-canvas"></canvas>
+    <header class="s5-text-overlay">
+      <div id="s5-kicker" class="s5-kicker">Under the Same Moon</div>
+      <h1 id="s5-main-heading" class="s5-main-heading">Happy New Year</h1>
+      <div id="s5-year-badge" class="s5-year-badge">2027</div>
+      <p id="s5-subtitle" class="s5-subtitle">Every ripple leads back to you ♡</p>
+    </header>
+    <div class="s5-bottom-ui">
+      <button type="button" id="s5-celebrate-btn" class="s5-celebrate-btn">Fireworks</button>
+      <span id="s5-tap-hint" class="s5-tap-hint">Tap or drag the water ✨</span>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
